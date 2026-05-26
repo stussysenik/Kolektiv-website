@@ -1,9 +1,12 @@
 <template>
   <div class="about">
-    <h1
-      class="hero"
-    >Veríme tomu, že viac ako sťažovat sa, je robit pre zmenu toho kvoli čomu sme nespokojni</h1>
-    <img class="child" src="../assets/team3.jpg" alt="team" />
+    <div class="hero-container">
+      <img class="child" src="../assets/team3.jpg" alt="team" />
+      <div class="overlay"></div>
+      <h1 class="hero">
+        Veríme tomu, že viac ako sťažovat sa, je robit pre zmenu toho kvoli čomu sme nespokojni
+      </h1>
+    </div>
     <div class="content">
       <h1>O nás</h1>
       <p>
@@ -102,36 +105,51 @@
 </template>
 <style lang="scss" scoped>
 .about {
-  padding-top: 80px; // Space for the fixed nav
+  padding-top: 0; // Fixed nav handles its own spacing
 }
 
-.child {
-  width: 100vw;
+.hero-container {
+  position: relative;
+  width: 100%;
   height: 60vh;
-  object-fit: cover;
-  
+  overflow: hidden;
+
   @media (min-width: 768px) {
     height: 100vh;
   }
 }
 
+.child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+
 .hero {
-  padding: 40px 20px;
-  background: black;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
   color: white;
   text-align: center;
-  font-size: 20px;
+  font-size: 24px;
   margin: 0;
+  z-index: 2;
 
   @media (min-width: 768px) {
-    position: absolute;
-    background: transparent;
-    top: 45%;
-    left: 0;
-    right: 0;
-    font-size: 2.5vw;
+    font-size: 3vw;
     width: 80%;
-    margin: 0 auto;
   }
 }
 

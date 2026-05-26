@@ -71,15 +71,22 @@ $mainLogoWidth: 13%;
 }
 
 #nav {
-  position: absolute;
+  position: fixed; // Changed from absolute to fixed for better accessibility
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 20px 5%;
+  padding: 15px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: rgba(0, 0, 0, 0.4); // Added background for legibility
+  backdrop-filter: blur(5px); // Added blur for a modern look
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.6);
+  }
 
   .main-logo {
     width: 120px;
