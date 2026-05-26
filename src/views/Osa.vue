@@ -69,11 +69,23 @@
 </template>
 <style lang="scss" scoped>
 .osa {
-  padding: 150px;
+  padding: 100px 20px 40px;
+  
+  @media (min-width: 768px) {
+    padding: 150px;
+  }
 }
 
 .main {
-  margin: 0 20%;
+  margin: 0;
+  
+  @media (min-width: 768px) {
+    margin: 0 10%;
+  }
+
+  @media (min-width: 1200px) {
+    margin: 0 20%;
+  }
 }
 
 p {
@@ -84,15 +96,29 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  gap: 20px;
 }
 
 .flexbox2 {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 20px 0;
+  -webkit-overflow-scrolling: touch;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    justify-content: space-between;
+    overflow-x: visible;
+  }
 }
 
 .subdiv {
-  padding: 10px;
+  padding: 10px 0;
 }
 
 #pigalle {
@@ -104,6 +130,7 @@ footer p {
 }
 
 .numberCircle {
+  flex: 0 0 46px;
   border-radius: 50%;
   width: 46px;
   height: 46px;
@@ -114,6 +141,7 @@ footer p {
   color: white;
   text-align: center;
   outline: none;
+  cursor: pointer;
 }
 
 button.numberCircle:hover {
@@ -134,14 +162,14 @@ button.numberCircle:hover {
 
 .dropdown-content {
   display: none;
-  margin-left: 20px;
+  position: absolute;
+  background: white;
+  border: 1px solid #eee;
+  padding: 10px;
+  z-index: 10;
 }
 
 .dropdown:hover .dropdown-content {
-  display: block;
-}
-
-a:hover .dropdown-content {
   display: block;
 }
 
@@ -149,11 +177,7 @@ a:hover .dropdown-content {
   height: 1px;
   width: 0px;
   border-left: 5px solid #000;
-  -webkit-animation: increase 2s;
-  -moz-animation: increase 2s;
-  -o-animation: increase 2s;
-  animation: increase 2s;
-  animation-fill-mode: forwards;
+  animation: increase 2s forwards;
 }
 
 @keyframes increase {
@@ -177,33 +201,55 @@ p.dates {
 
 .sectionB {
   background: black;
-  float: right;
+  position: fixed;
+  top: 0;
+  right: 0;
   width: 0;
   height: 100vh;
+  z-index: 2000;
+  transition: 0.5s;
 }
 
 .closebtn {
   color: white;
   text-decoration: none;
-  float: right;
-  font-size: 70px;
-  margin: 10px;
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 50px;
 }
 
 .flexitem {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  margin: 35% 60px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
 }
 
 .footer {
   display: flex;
-  justify-content: space-between;
-  margin: 0 5%;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 40px 5% 0;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 
   .fs {
-    font-size: 1.5vw;
+    font-size: 14px;
+    margin: 0;
+
+    @media (min-width: 768px) {
+      font-size: 1.5vw;
+    }
   }
 }
 </style>

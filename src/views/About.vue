@@ -101,54 +101,117 @@
   </div>
 </template>
 <style lang="scss" scoped>
+.about {
+  padding-top: 80px; // Space for the fixed nav
+}
+
 .child {
   width: 100vw;
-  height: 100vh;
+  height: 60vh;
+  object-fit: cover;
+  
+  @media (min-width: 768px) {
+    height: 100vh;
+  }
 }
 
 .hero {
-  position: absolute;
+  padding: 40px 20px;
+  background: black;
   color: white;
-  margin: 0 auto;
-  left: 0;
-  right: 0;
-  top: 45%;
   text-align: center;
-  width: 1000px;
+  font-size: 20px;
+  margin: 0;
+
+  @media (min-width: 768px) {
+    position: absolute;
+    background: transparent;
+    top: 45%;
+    left: 0;
+    right: 0;
+    font-size: 2.5vw;
+    width: 80%;
+    margin: 0 auto;
+  }
 }
 
 .content {
-  padding: 5px 60px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    padding: 60px;
+  }
+  
+  h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
 }
 
 .flexbox {
   display: flex;
   flex-wrap: wrap;
-  text-align: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
 
   .heads {
-    width: 400px;
-    padding: 5px;
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    
+    h1 {
+      font-size: 20px;
+      margin-top: 15px;
+    }
   }
 
   .head-img {
-    width: 250px;
-    height: 250px;
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
   }
 }
 
 .jobs {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 400;
+  color: #666;
 }
 
-.subdiv {
-  display: flex;
-  justify-content: space-between;
-  margin: 0 5%;
+.footer {
+  padding: 40px 0;
+  border-top: 1px solid #eee;
+
+  .subdiv {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0 5%;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
 
   .fs {
-    font-size: 1.5vw;
+    font-size: 14px;
+    margin: 0;
+
+    @media (min-width: 768px) {
+      font-size: 1.5vw;
+    }
   }
 }
 </style>
