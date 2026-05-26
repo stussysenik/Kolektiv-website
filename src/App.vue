@@ -104,7 +104,7 @@ $mainLogoWidth: 13%;
     width: 20px;
     height: 20px;
     filter: invert(100%);
-    transition: 0.3s ease;
+    transition: 0.5s ease;
 
     @media (min-width: 768px) {
       width: 25px;
@@ -112,8 +112,9 @@ $mainLogoWidth: 13%;
     }
 
     &:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      box-shadow: 1px 1px #373737, 2px 2px #373737, 3px 3px #373737,
+        4px 4px #373737, 5px 5px #373737, 6px 6px #373737;
+      transform: translateX(-3px);
     }
   }
 
