@@ -41,12 +41,6 @@ export default {
 </script>
 
 <style lang="scss">
-$mainLogoHeight: 18%;
-$mainLogoWidth: 13%;
-// $footerFontSize:
-// $paragraphFontSize
-// $headingFontSize
-
 @font-face {
   font-family: "Poppins";
   src: url("../src/assets/Poppin/Poppins-Regular.woff2") format("woff2"),
@@ -61,7 +55,6 @@ $mainLogoWidth: 13%;
   color: black;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
 
   a {
     font-weight: bold;
@@ -71,29 +64,23 @@ $mainLogoWidth: 13%;
 }
 
 #nav {
-  position: fixed; // Changed from absolute to fixed for better accessibility
+  position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  z-index: 1000;
-  padding: 15px 5%;
+  width: 100%;
+  padding: 20px 5%;
+  box-sizing: border-box;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  background: rgba(0, 0, 0, 0.4); // Added background for legibility
-  backdrop-filter: blur(5px); // Added blur for a modern look
-  transition: background 0.3s ease;
-
-  &:hover {
-    background: rgba(0, 0, 0, 0.6);
-  }
+  align-items: center;
+  z-index: 1000;
 
   .main-logo {
-    width: 120px;
+    width: 100px;
     height: auto;
     
     @media (min-width: 768px) {
-      width: 180px;
+      width: 150px;
     }
   }
 
@@ -108,14 +95,14 @@ $mainLogoWidth: 13%;
   }
 
   .icons {
-    width: 20px;
-    height: 20px;
+    width: 25px;
+    height: 25px;
     filter: invert(100%);
     transition: 0.5s ease;
 
     @media (min-width: 768px) {
-      width: 25px;
-      height: 25px;
+      width: 35px;
+      height: 35px;
     }
 
     &:hover {
@@ -131,7 +118,7 @@ $mainLogoWidth: 13%;
     cursor: pointer;
 
     @media (min-width: 768px) {
-      font-size: 40px;
+      font-size: 45px;
     }
   }
 }

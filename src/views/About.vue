@@ -1,12 +1,9 @@
 <template>
   <div class="about">
-    <div class="hero-container">
-      <img class="child" src="../assets/team3.jpg" alt="team" />
-      <div class="overlay"></div>
-      <h1 class="hero">
-        Veríme tomu, že viac ako sťažovat sa, je robit pre zmenu toho kvoli čomu sme nespokojni
-      </h1>
-    </div>
+    <h1
+      class="hero"
+    >Veríme tomu, že viac ako sťažovat sa, je robit pre zmenu toho kvoli čomu sme nespokojni</h1>
+    <img class="child" src="../assets/team3.jpg" alt="team" />
     <div class="content">
       <h1>O nás</h1>
       <p>
@@ -104,73 +101,34 @@
   </div>
 </template>
 <style lang="scss" scoped>
-.about {
-  padding-top: 0; // Fixed nav handles its own spacing
-}
-
-.hero-container {
-  position: relative;
-  width: 100%;
-  height: 60vh;
-  overflow: hidden;
-
-  @media (min-width: 768px) {
-    height: 100vh;
-  }
-}
-
 .child {
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   object-fit: cover;
-  display: block;
-}
-
-.overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.4);
 }
 
 .hero {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90%;
   color: white;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+  top: 45%;
+  transform: translateY(-50%);
   text-align: center;
-  font-size: 24px;
-  margin: 0;
-  z-index: 2;
-
-  @media (min-width: 768px) {
-    font-size: 3vw;
-    width: 80%;
+  width: 90%;
+  max-width: 1000px;
+  
+  @media (max-width: 768px) {
+    font-size: 24px;
+    top: 50%;
   }
 }
 
 .content {
-  padding: 40px 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-
+  padding: 20px;
   @media (min-width: 768px) {
-    padding: 60px;
-  }
-  
-  h1 {
-    font-size: 32px;
-    margin-bottom: 20px;
-  }
-  
-  p {
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 15px;
+    padding: 40px 60px;
   }
 }
 
@@ -178,17 +136,14 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 30px;
-  padding: 20px;
+  text-align: center;
+  gap: 20px;
 
   .heads {
-    width: 100%;
-    max-width: 300px;
-    text-align: center;
-    
-    h1 {
-      font-size: 20px;
-      margin-top: 15px;
+    width: 300px;
+    padding: 15px;
+    @media (min-width: 768px) {
+      width: 400px;
     }
   }
 
@@ -196,37 +151,28 @@
     width: 200px;
     height: 200px;
     object-fit: cover;
-    border-radius: 50%;
+    @media (min-width: 768px) {
+      width: 250px;
+      height: 250px;
+    }
   }
 }
 
 .jobs {
   font-size: 16px;
   font-weight: 400;
-  color: #666;
+  @media (min-width: 768px) {
+    font-size: 20px;
+  }
 }
 
-.footer {
-  padding: 40px 0;
-  border-top: 1px solid #eee;
-
-  .subdiv {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin: 0 5%;
-
-    @media (min-width: 768px) {
-      flex-direction: row;
-      justify-content: space-between;
-    }
-  }
+.subdiv {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 5%;
 
   .fs {
     font-size: 14px;
-    margin: 0;
-
     @media (min-width: 768px) {
       font-size: 1.5vw;
     }

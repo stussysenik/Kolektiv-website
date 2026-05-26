@@ -69,8 +69,7 @@
 </template>
 <style lang="scss" scoped>
 .osa {
-  padding: 100px 20px 40px;
-  
+  padding: 80px 20px;
   @media (min-width: 768px) {
     padding: 150px;
   }
@@ -78,11 +77,9 @@
 
 .main {
   margin: 0;
-  
   @media (min-width: 768px) {
     margin: 0 10%;
   }
-
   @media (min-width: 1200px) {
     margin: 0 20%;
   }
@@ -104,13 +101,9 @@ p {
   justify-content: flex-start;
   gap: 15px;
   overflow-x: auto;
-  padding: 20px 0;
+  padding: 10px 0;
   -webkit-overflow-scrolling: touch;
   
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
   @media (min-width: 768px) {
     justify-content: space-between;
     overflow-x: visible;
@@ -141,7 +134,6 @@ footer p {
   color: white;
   text-align: center;
   outline: none;
-  cursor: pointer;
 }
 
 button.numberCircle:hover {
@@ -162,14 +154,14 @@ button.numberCircle:hover {
 
 .dropdown-content {
   display: none;
-  position: absolute;
-  background: white;
-  border: 1px solid #eee;
-  padding: 10px;
-  z-index: 10;
+  margin-left: 20px;
 }
 
 .dropdown:hover .dropdown-content {
+  display: block;
+}
+
+a:hover .dropdown-content {
   display: block;
 }
 
@@ -177,7 +169,11 @@ button.numberCircle:hover {
   height: 1px;
   width: 0px;
   border-left: 5px solid #000;
-  animation: increase 2s forwards;
+  -webkit-animation: increase 2s;
+  -moz-animation: increase 2s;
+  -o-animation: increase 2s;
+  animation: increase 2s;
+  animation-fill-mode: forwards;
 }
 
 @keyframes increase {
@@ -235,18 +231,18 @@ p.dates {
   align-items: center;
   gap: 10px;
   margin: 40px 5% 0;
-  padding-top: 20px;
   border-top: 1px solid #eee;
+  padding-top: 20px;
 
   @media (min-width: 768px) {
     flex-direction: row;
     justify-content: space-between;
+    border-top: none;
+    padding-top: 0;
   }
 
   .fs {
     font-size: 14px;
-    margin: 0;
-
     @media (min-width: 768px) {
       font-size: 1.5vw;
     }

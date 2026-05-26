@@ -36,31 +36,23 @@ export default {
   object-fit: cover;
 }
 
-.footer {
+@mixin positioning($n) {
   position: absolute;
-  bottom: 0;
+  bottom: $n;
   width: 100%;
-  padding: 20px 0;
-  background: linear-gradient(transparent, rgba(0,0,0,0.3));
-  color: white;
+}
+
+.footer {
+  @include positioning(0);
 
   .subdiv {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
+    justify-content: space-between;
     margin: 0 5%;
-
-    @media (min-width: 768px) {
-      flex-direction: row;
-      justify-content: space-between;
-    }
   }
 
   .fs {
     font-size: 14px;
-    margin: 0;
-    
     @media (min-width: 768px) {
       font-size: 1.5vw;
     }
@@ -68,53 +60,31 @@ export default {
 }
 
 .projekt {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90%;
-  text-align: center;
-  color: white;
-
-  @media (min-width: 768px) {
-    bottom: 15%;
-    top: auto;
-    left: auto;
-    transform: none;
-    width: 100%;
-    text-align: left;
-  }
+  @include positioning(15%);
 
   .subdiv {
     display: flex;
-    flex-direction: column;
-    gap: 20px;
+    justify-content: space-around;
     margin: 0 5%;
 
-    @media (min-width: 768px) {
-      flex-direction: row;
-      justify-content: space-around;
-      align-items: flex-end;
+    @media (max-width: 768px) {
+      flex-direction: column;
+      text-align: center;
+      gap: 15px;
     }
 
     h1.ihrisko {
-      font-size: 24px;
       font-weight: 800;
-      line-height: 1.2;
-      margin: 0;
-
+      font-size: 24px;
       @media (min-width: 768px) {
-        font-size: 2.5vw;
+        font-size: 1.8vw;
       }
     }
 
     h1.ludia {
       font-size: 16px;
-      font-weight: 400;
-      margin: 0;
-
       @media (min-width: 768px) {
-        font-size: 1.5vw;
+        font-size: 1.2vw;
       }
     }
   }
