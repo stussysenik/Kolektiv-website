@@ -4,22 +4,24 @@
       <router-link to="/">
         <img class="main-logo" src="../src/assets/navbar/kolektiv.svg" alt="kolektiv logo" />
       </router-link>
-      <a href="https://www.facebook.com/kolektiv.sk/">
-        <img class="icons icon-1" src="../src/assets/navbar/facebook.svg" alt="facebook" />
-      </a>
-      <a href="https://www.linkedin.com/company/kolekt%C3%ADv/">
-        <img class="icons icon-2" src="../src/assets/navbar/linkedin.svg" alt="linkedin" />
-      </a>
-      <a href>
-        <img class="icons icon-3" src="../src/assets/navbar/instagram.svg" alt="instagram" />
-      </a>
-      <a href="mailto:kolektiv@gmail.com">
-        <img class="icons icon-4" src="../src/assets/navbar/email.svg" alt="email" />
-      </a>
-      <a @click="$router.go(-1)" class="close" v-if="menuPage()">X</a>
-      <router-link to="/menu" v-else>
-        <img class="icons menu" src="../src/assets/navbar/menu.svg" alt="menu" />
-      </router-link>
+      <div class="nav-icons">
+        <a href="https://www.facebook.com/kolektiv.sk/">
+          <img class="icons icon-1" src="../src/assets/navbar/facebook.svg" alt="facebook" />
+        </a>
+        <a href="https://www.linkedin.com/company/kolekt%C3%ADv/">
+          <img class="icons icon-2" src="../src/assets/navbar/linkedin.svg" alt="linkedin" />
+        </a>
+        <a href>
+          <img class="icons icon-3" src="../src/assets/navbar/instagram.svg" alt="instagram" />
+        </a>
+        <a href="mailto:kolektiv@gmail.com">
+          <img class="icons icon-4" src="../src/assets/navbar/email.svg" alt="email" />
+        </a>
+        <a @click="$router.go(-1)" class="close" v-if="menuPage()">X</a>
+        <router-link to="/menu" v-else>
+          <img class="icons menu" src="../src/assets/navbar/menu.svg" alt="menu" />
+        </router-link>
+      </div>
     </div>
     <router-view />
   </div>
@@ -57,73 +59,72 @@ $mainLogoWidth: 13%;
 #app {
   font-family: "Poppins", Helvetica, Arial, sans-serif;
   color: black;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
 
   a {
     font-weight: bold;
     color: white;
     text-decoration: none;
-
-    // &.router-link-exact-active {
-    //   color: #42b983;
-    // }
   }
 }
 
 #nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
   .main-logo {
-    width: $mainLogoWidth;
-    height: $mainLogoHeight;
-    position: absolute;
-    left: 5%;
-  }
-
-  @mixin iconDefault($iconSize, $top, $invert) {
-    position: absolute;
-    top: $top;
-    width: $iconSize;
-    height: $iconSize;
-    filter: $invert;
-  }
-
-  .black {
-    @include iconDefault(4.5%, 7%, brightness(0%));
-  }
-
-  $initialIndentForIcons: 60%;
-  $multiplierForIcons: 5%;
-
-  .icons {
-    @include iconDefault(4.5%, 7%, invert(100%));
-  }
-
-  @for $i from 1 through 4 {
-    .icon-#{$i} {
-      left: $initialIndentForIcons + ($multiplierForIcons * $i);
+    width: 120px;
+    height: auto;
+    
+    @media (min-width: 768px) {
+      width: 180px;
     }
   }
 
-  .menu {
-    left: $initialIndentForIcons + 32%;
+  .nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    @media (min-width: 768px) {
+      gap: 25px;
+    }
+  }
+
+  .icons {
+    width: 20px;
+    height: 20px;
+    filter: invert(100%);
+    transition: 0.3s ease;
+
+    @media (min-width: 768px) {
+      width: 25px;
+      height: 25px;
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
   }
 
   .close {
     color: white;
-    position: absolute;
-    top: 6%;
-    left: $initialIndentForIcons + 33.5%;
-    font-size: 45px;
-  }
+    font-size: 30px;
+    cursor: pointer;
 
-  .icons {
-    transition: 0.5s ease;
-  }
-
-  .icons:hover {
-    box-shadow: 1px 1px #373737, 2px 2px #373737, 3px 3px #373737,
-      4px 4px #373737, 5px 5px #373737, 6px 6px #373737;
-    -webkit-transform: translateX(-3px);
-    transform: translateX(-3px);
-    transition: 0.5s ease;
+    @media (min-width: 768px) {
+      font-size: 40px;
+    }
   }
 }
 </style>
