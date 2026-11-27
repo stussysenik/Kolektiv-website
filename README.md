@@ -1,19 +1,29 @@
 # Kolektiv-website
 
-Kolektiv Website
+A Vue 2 site for a collective, retrofitted for small screens without redrawing its original design.
 
-![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html&logoColor=white)
+**Reviewed 2026-11-27** · 2020-07-19 → 2026-05-27 · 9 commits
 
-## About
+- **What it is** — Home, About, and Osa timeline pages on Vue 2, Vue Router, Vuex, and Sass.
+- **Focus** — Keep an aging design usable on narrow viewports while preserving its icon hover animation.
+- **Learning outcome** — Study a surgical responsive pass: nav visibility, hero stabilization, and page-level breakpoints.
+- **Innovation** — The `dev` script sets `NODE_OPTIONS=--openssl-legacy-provider`, letting the Vue CLI 4 toolchain serve under modern Node.
+- **Build** — 2,138 days, 9 commits
 
-🌐 **Web Application** built with HTML / CSS / JS.
+## Screenshots / evidence
 
-<!-- 
-  Add a demo GIF here:
-  ![Demo](demo.gif)
--->
+![Demo](demo.gif)
 
+Recorded walkthrough of the collective site, committed at the repository root.
 
----
+## Run
 
-*Built by [@stussysenik](https://github.com/stussysenik)*
+```bash
+npm run dev
+npm run serve
+npm run build
+```
+
+## Details
+
+- Oldest repo in this batch: the skeleton landed in July 2020, responsive work in May 2026.
